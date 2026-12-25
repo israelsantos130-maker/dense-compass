@@ -3,12 +3,5 @@
 	"message.bussola_densa.found": "Diamante encontrado! Distância: %s blocos",
 	"message.bussola_densa.not_found": "Nenhum diamante encontrado nesta área.",
 	"message.bussola_densa.target_lost": "O diamante marcado não está mais lá. Alvo apagado.",
-	"hud.bussola_densa.other_dimension": "O alvo está em outra dimensão",
-	"hud.bussola_densa.distance": "Distância: %s blocos",
-	"hud.bussola_densa.ahead": "%s Em frente",
-	"hud.bussola_densa.right": "%s %s° à direita",
-	"hud.bussola_densa.left": "%s %s° à esquerda",
-	"hud.bussola_densa.above": "▲ Acima: %s (%s°)",
-	"hud.bussola_densa.below": "▼ Abaixo: %s (%s°)",
-	"hud.bussola_densa.level": "• Mesmo nível (%2$s°)"
+	"hud.bussola_densa.other_dimension": "O alvo está em outra dimensão"
 }

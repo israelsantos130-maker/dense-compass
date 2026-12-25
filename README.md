@@ -1,27 +1,44 @@
-# Bússola Densa (Fabric, Minecraft 26.4)
+# Bússola Densa
 
-## Compilar
-1. Instale o **JDK 25** e confira com `java -version`.
-2. Abra um terminal nesta pasta.
-3. Windows: `gradlew.bat build` · Linux/macOS: `chmod +x gradlew && ./gradlew build`
-4. O mod fica em `build/libs/bussola_densa-1.0.0.jar`.
+Mod Fabric para **Minecraft 26.4** que encontra diamantes perto de você e mostra uma seta 3D até eles.
 
-A primeira compilação baixa o Gradle e o Minecraft, então precisa de internet e demora mais.
-Para testar sem instalar: `gradlew.bat runClient` (ou `./gradlew runClient`).
+![A seta em cada direção](docs/seta.png)
 
-Sem instalar nada: envie esta pasta para um repositório no GitHub; a ação em
-`.github/workflows/build.yml` compila e publica o `.jar` em *Actions > Artifacts*.
+## Como usar
+**Receita** (bancada): bússola no centro e 4 barras de ouro em cruz.
+
+```
+  .  Ouro    .
+Ouro Bússola Ouro
+  .  Ouro    .
+```
+
+Clique com o botão direito para escanear um cubo de 6×6×6 ao seu redor. A recarga é de 5 segundos.
+Com a bússola na mão, a seta aponta o diamante: para cima = em frente, para baixo = atrás.
 
 ## Instalar
-Instale o Fabric Loader 0.20.1+ para 26.4 e coloque na pasta `mods` o `.jar` do mod
-**e o Fabric API** (versão para 26.4).
+1. Instale o Fabric Loader 0.20.1 ou mais novo para 26.4.
+2. Coloque na pasta `mods` o **Fabric API** e o `.jar` deste mod.
 
-## Usar
-Receita: bússola no centro e 4 barras de ouro em cruz. Clique direito para escanear
-(recarga de 5 s). Com a bússola na mão, o HUD mostra a agulha 3D, a distância e a direção.
+## Compilar
+- **Pelo GitHub:** cada envio gera o `.jar` em *Actions > (última execução) > Artifacts*.
+- **No computador:** com JDK 25, rode `gradlew.bat build` (Windows) ou `./gradlew build`.
+  O resultado fica em `build/libs/`.
 
-Teste rápido no criativo: `/give @s bussola_densa:dense_compass`, coloque um minério de
-diamante a até 2 blocos de você e clique com o botão direito olhando para o ar.
+## Onde mudar as coisas
+| Quero mudar... | Arquivo |
+|---|---|
+| Área, recarga, cor, tamanho e posição da seta | `src/main/java/.../Config.java` |
+| Quais blocos são procurados e mensagens do clique | `src/main/java/.../DenseCompassItem.java` |
+| Texto de distância abaixo da seta | `src/client/java/.../CompassHud.java` |
+| Formato da seta | `src/client/java/.../ArrowRenderer.java` |
+| Receita | `src/main/resources/data/bussola_densa/recipe/dense_compass.json` |
+| Traduções | `src/main/resources/assets/bussola_densa/lang/` |
+| Aparência do item | `src/main/resources/assets/bussola_densa/models/item/dense_compass.json` |
 
-## Ajustes
-Em `DenseCompassItem.java`: `SCAN_SIZE` (lado do cubo) e `COOLDOWN_TICKS`.
+## Contribuir
+Faça um *fork*, altere, confira se o build fica verde e abra um *pull request*.
+Problemas e ideias vão em *Issues*.
+
+## Licença
+[CC0 1.0](LICENSE): domínio público. Pode usar, copiar, modificar e publicar sem pedir permissão.

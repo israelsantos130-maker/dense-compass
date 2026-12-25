@@ -22,11 +22,6 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 public class DenseCompassItem extends Item {
-	/** Lado do cubo escaneado, em blocos (6 = 6x6x6). Para aumentar a área, mude só aqui. */
-	public static final int SCAN_SIZE = 6;
-	/** 5 segundos (20 ticks = 1 segundo). */
-	public static final int COOLDOWN_TICKS = 100;
-
 	public DenseCompassItem(Properties properties) {
 		super(properties);
 	}
@@ -35,7 +30,7 @@ public class DenseCompassItem extends Item {
 	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 		// ItemCooldowns é o nome oficial (Mojang) do ItemCooldownManager.
-		player.getCooldowns().addCooldown(stack, COOLDOWN_TICKS);
+		player.getCooldowns().addCooldown(stack, Config.COOLDOWN_TICKS);
 
 		// O escaneamento roda só no servidor; o componente é sincronizado com o cliente.
 		if (!level.isClientSide()) {
@@ -46,17 +41,17 @@ public class DenseCompassItem extends Item {
 
 	private void scan(Level level, Player player, ItemStack stack) {
 		Vec3 center = player.getBoundingBox().getCenter();
-		int startX = CompassMath.scanStart(center.x, SCAN_SIZE);
-		int startY = CompassMath.scanStart(center.y, SCAN_SIZE);
-		int startZ = CompassMath.scanStart(center.z, SCAN_SIZE);
+		int startX = CompassMath.scanStart(center.x, Config.SCAN_SIZE);
+		int startY = CompassMath.scanStart(center.y, Config.SCAN_SIZE);
+		int startZ = CompassMath.scanStart(center.z, Config.SCAN_SIZE);
 
 		BlockPos nearest = null;
 		double nearestDistanceSqr = Double.MAX_VALUE;
 		BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 
-		for (int x = startX; x < startX + SCAN_SIZE; x++) {
-			for (int y = startY; y < startY + SCAN_SIZE; y++) {
-				for (int z = startZ; z < startZ + SCAN_SIZE; z++) {
+		for (int x = startX; x < startX + Config.SCAN_SIZE; x++) {
+			for (int y = startY; y < startY + Config.SCAN_SIZE; y++) {
+				for (int z = startZ; z < startZ + Config.SCAN_SIZE; z++) {
 					cursor.set(x, y, z);
 					if (!level.isLoaded(cursor) || !isDiamondOre(level.getBlockState(cursor))) {
 						continue;
