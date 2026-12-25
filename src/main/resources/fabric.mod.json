@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "bussola_densa",
+	"version": "${version}",
+	"name": "Bússola Densa",
+	"description": "Uma bússola que encontra diamantes próximos e aponta para eles em 3D.",
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.example.bussoladensa.BussolaDensaMod"],
+		"client": ["com.example.bussoladensa.client.BussolaDensaClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

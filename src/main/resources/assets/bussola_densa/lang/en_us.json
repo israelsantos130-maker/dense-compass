@@ -1,0 +1,14 @@
+{
+	"item.bussola_densa.dense_compass": "Dense Compass",
+	"message.bussola_densa.found": "Diamond found! Distance: %s blocks",
+	"message.bussola_densa.not_found": "No diamonds found in this area.",
+	"message.bussola_densa.target_lost": "The marked diamond is gone. Target cleared.",
+	"hud.bussola_densa.other_dimension": "Target is in another dimension",
+	"hud.bussola_densa.distance": "Distance: %s blocks",
+	"hud.bussola_densa.ahead": "%s Straight ahead",
+	"hud.bussola_densa.right": "%s %s° to the right",
+	"hud.bussola_densa.left": "%s %s° to the left",
+	"hud.bussola_densa.above": "▲ Above: %s (%s°)",
+	"hud.bussola_densa.below": "▼ Below: %s (%s°)",
+	"hud.bussola_densa.level": "• Same level (%2$s°)"
+}

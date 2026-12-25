@@ -1,0 +1,6 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "bussola_densa:item/dense_compass"
+	}
+}
