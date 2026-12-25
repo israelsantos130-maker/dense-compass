@@ -4,7 +4,7 @@ package com.example.bussoladensa;
 public final class Config {
 	// ----- Escaneamento -----
 	/** Lado do cubo escaneado, em blocos (6 = 6x6x6). */
-	public static final int SCAN_SIZE = 6;
+	public static final int SCAN_SIZE = 9;
 	/** Tempo de recarga (20 ticks = 1 segundo). */
 	public static final int COOLDOWN_TICKS = 100;
 
