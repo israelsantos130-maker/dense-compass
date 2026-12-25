@@ -19,7 +19,7 @@ final class ArrowRenderer {
 	/** Onde a seta "flutua": à frente do jogador e um pouco abaixo da mira. */
 	private static final double[] ANCHOR = {0.0, Config.ARROW_HEIGHT, 1.6};
 	private static final double[] LIGHT = normalize(new double[] {-0.3, 0.8, -0.5});
-	/** Sem a inclinação, "na frente" e "atrás" seriam vistos de ponta. */
+	/** 90 graus = "na frente" sobe e "atrás" desce. Sem a inclinação, "na frente" e "atrás" seriam vistos de ponta. */
 	private static final double TILT = Math.toRadians(Config.ARROW_TILT);
 
 	private record Face(double[][] points, double depth, int color) {
@@ -30,7 +30,8 @@ final class ArrowRenderer {
 	 * @param focal  distância focal em pixels (define o tamanho na tela)
 	 */
 	static void draw(Painter painter, double[] target, int screenWidth, int screenHeight, double focal) {
-		double[] dir = normalize(target);
+		// A altura pesa menos, para a seta quase nunca ficar de ponta (o ▲/▼ mostra a altura).
+		double[] dir = normalize(new double[] {target[0], target[1] * 0.4, target[2]});
 		double[] forward = {
 				dir[0],
 				dir[1] * Math.cos(TILT) + dir[2] * Math.sin(TILT),
