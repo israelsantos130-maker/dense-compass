@@ -14,7 +14,8 @@ Ouro Bússola Ouro
 ```
 
 Clique com o botão direito para escanear um cubo de 6×6×6 ao seu redor. A recarga é de 5 segundos.
-Com a bússola na mão, a seta aponta o diamante: para cima = em frente, para baixo = atrás.
+Com a bússola na mão, a seta no centro da tela aponta na direção do diamante: siga a ponta com a mira.
+Quando você estiver olhando para ele, a seta vira quatro cantos em volta da mira.
 
 ## Instalar
 1. Instale o Fabric Loader 0.20.1 ou mais novo para 26.4.
@@ -28,7 +29,7 @@ Com a bússola na mão, a seta aponta o diamante: para cima = em frente, para ba
 ## Onde mudar as coisas
 | Quero mudar... | Arquivo |
 |---|---|
-| Área, recarga, cor, tamanho e posição da seta | `src/main/java/.../Config.java` |
+| Área, recarga, cor e tamanho da seta | `src/main/java/.../Config.java` |
 | Quais blocos são procurados e mensagens do clique | `src/main/java/.../DenseCompassItem.java` |
 | Texto de distância abaixo da seta | `src/client/java/.../CompassHud.java` |
 | Formato da seta | `src/client/java/.../ArrowRenderer.java` |

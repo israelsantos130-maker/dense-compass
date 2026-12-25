@@ -51,16 +51,36 @@ public final class CompassHud {
 		int height = graphics.guiHeight();
 		// Mesma perspectiva de um campo de visão de 70 graus.
 		double focal = height / 2.0 / Math.tan(Math.toRadians(35));
-		ArrowRenderer.draw(graphics::fill, view, width, height, focal);
+		double[] heading = ArrowRenderer.heading(view);
+		if (heading != null) {
+			ArrowRenderer.draw(graphics::fill, heading, width, height, focal);
+		} else {
+			drawOnTarget(graphics, width / 2, height / 2);
+		}
 
-		// O texto fica logo abaixo da seta, onde quer que ela esteja (1.6 = distância até ela).
-		int textY = height / 2 + (int) (focal * (0.24 * Config.ARROW_SIZE - Config.ARROW_HEIGHT / 1.6)) + 4;
+		// O texto fica logo abaixo da seta.
+		int textY = height / 2 + (int) (focal * 0.24 * Config.ARROW_SIZE) + 4;
 
 		// Diferença de altura em blocos, em relação ao bloco onde estão os seus pés.
 		int dy = target.pos().getY() - player.blockPosition().getY();
 		String vertical = dy > 0 ? "  ▲ " + dy : dy < 0 ? "  ▼ " + -dy : "";
 		graphics.centeredText(client.font, String.format(Locale.ROOT, "%.1f m", v.length()) + vertical,
 				cx, textY, 0xFFFFD500);
+	}
+
+	/** Quatro cantos em volta da mira: você está olhando para o diamante. */
+	private static void drawOnTarget(GuiGraphicsExtractor graphics, int x, int y) {
+		int color = 0xFF000000 | Config.ARROW_COLOR;
+		for (int sx = -1; sx <= 1; sx += 2) {
+			for (int sy = -1; sy <= 1; sy += 2) {
+				int cornerX = x + sx * 12;
+				int cornerY = y + sy * 12;
+				graphics.fill(Math.min(cornerX, cornerX - sx * 6), cornerY - 1,
+						Math.max(cornerX, cornerX - sx * 6), cornerY + 1, color);
+				graphics.fill(cornerX - 1, Math.min(cornerY, cornerY - sy * 6),
+						cornerX + 1, Math.max(cornerY, cornerY - sy * 6), color);
+			}
+		}
 	}
 
 	private CompassHud() {

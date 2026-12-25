@@ -16,27 +16,40 @@ final class ArrowRenderer {
 		void fill(int x1, int y1, int x2, int y2, int color);
 	}
 
-	/** Onde a seta "flutua": à frente do jogador e um pouco abaixo da mira. */
-	private static final double[] ANCHOR = {0.0, Config.ARROW_HEIGHT, 1.6};
+	/** A seta flutua no centro da visão, a esta distância da câmera. */
+	private static final double[] ANCHOR = {0.0, 0.0, 1.6};
 	private static final double[] LIGHT = normalize(new double[] {-0.3, 0.8, -0.5});
-	/** 90 graus = "na frente" sobe e "atrás" desce. Sem a inclinação, "na frente" e "atrás" seriam vistos de ponta. */
-	private static final double TILT = Math.toRadians(Config.ARROW_TILT);
 
 	private record Face(double[][] points, double depth, int color) {
 	}
 
 	/**
+	 * Para onde a seta aponta. Na tela, ela segue sempre a direção do centro até o alvo;
+	 * a profundidade só dá o volume 3D. Devolve null quando o alvo já está na mira.
+	 *
 	 * @param target posição do alvo vista pelo jogador (direita, cima, frente)
-	 * @param focal  distância focal em pixels (define o tamanho na tela)
 	 */
-	static void draw(Painter painter, double[] target, int screenWidth, int screenHeight, double focal) {
-		// A altura pesa menos, para a seta quase nunca ficar de ponta (o ▲/▼ mostra a altura).
-		double[] dir = normalize(new double[] {target[0], target[1] * 0.4, target[2]});
-		double[] forward = {
-				dir[0],
-				dir[1] * Math.cos(TILT) + dir[2] * Math.sin(TILT),
-				dir[2] * Math.cos(TILT) - dir[1] * Math.sin(TILT)
-		};
+	static double[] heading(double[] target) {
+		double[] dir = normalize(target);
+		double x = dir[0];
+		double y = dir[1];
+		double lateral = Math.hypot(x, y);
+		if (dir[2] < 0) {
+			// Atrás de você: aponta para o lado em que o giro é mais curto.
+			x = x < 0 ? -1 : 1;
+			y = y * 0.3;
+			lateral = Math.hypot(x, y);
+		} else if (lateral < 0.14) {
+			return null; // menos de 8 graus da mira
+		}
+		return normalize(new double[] {x / lateral, y / lateral, 0.5 * dir[2]});
+	}
+
+	/**
+	 * @param forward direção devolvida por heading()
+	 * @param focal   distância focal em pixels (define o tamanho na tela)
+	 */
+	static void draw(Painter painter, double[] forward, int screenWidth, int screenHeight, double focal) {
 		double[] helper = Math.abs(forward[1]) > 0.95 ? new double[] {1, 0, 0} : new double[] {0, 1, 0};
 		double[] side = normalize(cross(helper, forward));
 		double[] up = cross(forward, side);

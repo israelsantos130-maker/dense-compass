@@ -13,10 +13,6 @@ public final class Config {
 	public static final int ARROW_COLOR = 0xFFD500;
 	/** Tamanho da seta: 1.0 = normal, 1.5 = 50% maior. */
 	public static final double ARROW_SIZE = 1.0;
-	/** Posição vertical: 0 = centro da tela; -0.42 = abaixo da mira. */
-	public static final double ARROW_HEIGHT = 0.0;
-	/** Inclinação estilo GPS, em graus. */
-	public static final double ARROW_TILT = 90;
 
 	private Config() {
 	}
