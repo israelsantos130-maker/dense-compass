@@ -3,5 +3,18 @@
 	"message.bussola_densa.found": "Diamond found! Distance: %s blocks",
 	"message.bussola_densa.not_found": "No diamonds found in this area.",
 	"message.bussola_densa.target_lost": "The marked diamond is gone. Target cleared.",
-	"hud.bussola_densa.other_dimension": "Target is in another dimension"
+	"hud.bussola_densa.other_dimension": "Target is in another dimension",
+	"config.bussola_densa.title": "Dense Compass",
+	"config.bussola_densa.range": "Range: %sx%sx%s",
+	"config.bussola_densa.cooldown": "Cooldown: %s s",
+	"config.bussola_densa.size": "Arrow size: %s%%",
+	"config.bussola_densa.color": "Arrow color: %s",
+	"config.bussola_densa.done": "Done",
+	"config.bussola_densa.color.yellow": "Yellow",
+	"config.bussola_densa.color.red": "Red",
+	"config.bussola_densa.color.green": "Green",
+	"config.bussola_densa.color.cyan": "Cyan",
+	"config.bussola_densa.color.pink": "Pink",
+	"config.bussola_densa.color.white": "White",
+	"key.bussola_densa.config": "Configure Dense Compass"
 }

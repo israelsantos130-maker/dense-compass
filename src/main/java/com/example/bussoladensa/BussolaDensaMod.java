@@ -11,6 +11,7 @@ public class BussolaDensaMod implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		// O componente precisa existir antes do item que o utiliza.
+		ConfigFile.load();
 		ModComponents.initialize();
 		ModItems.initialize();
 

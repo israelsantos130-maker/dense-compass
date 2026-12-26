@@ -17,6 +17,10 @@ Clique com o botão direito para escanear um cubo de 16×16×16 ao seu redor. A 
 Com a bússola na mão, a seta no centro da tela aponta na direção do diamante: siga a ponta com a mira.
 Quando você estiver olhando para ele, a seta vira quatro cantos em volta da mira.
 
+## Configurar
+Aperte **K** no jogo (ou use o botão no menu de pausa) para mudar área, recarga, tamanho e cor da seta.
+As escolhas ficam em `config/bussola_densa.json`. Em servidor dedicado, área e recarga seguem o arquivo do servidor.
+
 ## Instalar
 1. Instale o Fabric Loader 0.20.1 ou mais novo para 26.4.
 2. Coloque na pasta `mods` o **Fabric API** e o `.jar` deste mod.

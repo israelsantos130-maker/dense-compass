@@ -3,5 +3,18 @@
 	"message.bussola_densa.found": "Diamante encontrado! Distância: %s blocos",
 	"message.bussola_densa.not_found": "Nenhum diamante encontrado nesta área.",
 	"message.bussola_densa.target_lost": "O diamante marcado não está mais lá. Alvo apagado.",
-	"hud.bussola_densa.other_dimension": "O alvo está em outra dimensão"
+	"hud.bussola_densa.other_dimension": "O alvo está em outra dimensão",
+	"config.bussola_densa.title": "Bússola Densa",
+	"config.bussola_densa.range": "Área: %sx%sx%s",
+	"config.bussola_densa.cooldown": "Recarga: %s s",
+	"config.bussola_densa.size": "Tamanho da seta: %s%%",
+	"config.bussola_densa.color": "Cor da seta: %s",
+	"config.bussola_densa.done": "Pronto",
+	"config.bussola_densa.color.yellow": "Amarelo",
+	"config.bussola_densa.color.red": "Vermelho",
+	"config.bussola_densa.color.green": "Verde",
+	"config.bussola_densa.color.cyan": "Ciano",
+	"config.bussola_densa.color.pink": "Rosa",
+	"config.bussola_densa.color.white": "Branco",
+	"key.bussola_densa.config": "Configurar a Bússola Densa"
 }
