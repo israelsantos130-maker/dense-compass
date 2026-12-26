@@ -13,7 +13,7 @@ Ouro Bússola Ouro
   .  Ouro    .
 ```
 
-Clique com o botão direito para escanear um cubo de 6×6×6 ao seu redor. A recarga é de 5 segundos.
+Clique com o botão direito para escanear um cubo de 16×16×16 ao seu redor. A recarga é de 5 segundos.
 Com a bússola na mão, a seta no centro da tela aponta na direção do diamante: siga a ponta com a mira.
 Quando você estiver olhando para ele, a seta vira quatro cantos em volta da mira.
 

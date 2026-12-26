@@ -3,7 +3,7 @@ package com.example.bussoladensa;
 /** Tudo o que dá para ajustar no mod está aqui. Mude, compile e teste. */
 public final class Config {
 	// ----- Escaneamento -----
-	/** Lado do cubo escaneado, em blocos (6 = 6x6x6). */
+	/** Lado do cubo escaneado, em blocos (16 = 16x16x16). */
 	public static final int SCAN_SIZE = 9;
 	/** Tempo de recarga (20 ticks = 1 segundo). */
 	public static final int COOLDOWN_TICKS = 100;
